@@ -269,17 +269,15 @@ def phasehunt5(sdate):
     year, month, _ = jyear(adate)
     var1 = floor((year + ((month - 1) * (1.0 / 12.0)) - 1900) * 12.3685)
 
-    new_time = meanphase(adate, var1)
-    adate = new_time
+    new_time = truephase(var1, 0.0)
     while True:
-        adate += SYNMONTH
         var2 = var1 + 1
-        newer_time = meanphase(adate, var2)
+        newer_time = truephase(var2, 0.0)
         if newer_time > sdate >= new_time:
             break
         new_time = newer_time
         var1 = var2
-    return [truephase(var1, x) for x in [0.0, 0.25, 0.5, 0.75]] + [truephase(var2, 0.0)]
+    return [new_time] + [truephase(var1, x) for x in [0.25, 0.5, 0.75]] + [newer_time]
 
 
 def phasehunt2(sdate):
